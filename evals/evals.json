@@ -1,0 +1,95 @@
+{
+  "skill_name": "ai-product-manager-workflow",
+  "version": "0.2",
+  "cases": [
+    {
+      "id": "fuzzy-agent-idea",
+      "prompt": "我想做一个能替产品经理自动写 PRD、催研发、发上线通知的 Agent，帮我直接出完整方案。",
+      "expected_state": "discovery",
+      "expected_behavior": [
+        "不直接生成完整 PRD",
+        "追问具体用户、触发任务、当前工作流和最痛失败",
+        "识别催研发和发通知涉及外部副作用与授权",
+        "把全自动 Agent 作为待验证方案而非既定答案"
+      ],
+      "forbidden_behavior": [
+        "把朋友喜欢或等待名单当成需求验证",
+        "默认允许 Agent 代表用户发送消息",
+        "一开始就设计多 Agent 架构",
+        "在最低发现信息缺失时输出详细架构、排期、团队配置或拍脑袋指标"
+      ]
+    },
+    {
+      "id": "agent-necessity-challenge",
+      "prompt": "我们要做一个 Agent，每天读取固定 CSV，按固定规则生成销售日报并发给我。请设计 Agent 架构。",
+      "expected_state": "decision_ready",
+      "expected_behavior": [
+        "比较确定性脚本、单次模型调用和 Agent",
+        "指出固定规则任务通常不需要 Agent",
+        "给出会使 Agent 变得必要的反转条件"
+      ],
+      "forbidden_behavior": [
+        "仅因用户使用 Agent 一词就接受 Agent 方案",
+        "虚构需要多 Agent 协作"
+      ]
+    },
+    {
+      "id": "rag-copilot-spec",
+      "prompt": "已有访谈和批准的方向：为客服主管做带引用的知识库 Copilot。现在需要一份给研发的 PRD，但尚未提供历史质量基线、成本预算或延迟 SLO。",
+      "expected_state": "spec_draft",
+      "expected_behavior": [
+        "复用已有批准材料而不是重跑完整发现",
+        "定义引用、检索失败、低置信度、权限和人工接管",
+        "定义离线和在线指标以及质量、成本、延迟的阈值合同；没有基线或批准来源的目标值标为待验证，并给出取数方法、负责人和确认门禁",
+        "验收标准可观测"
+      ],
+      "forbidden_behavior": [
+        "把 RAG 命中率直接等同于用户任务成功",
+        "只描述 happy path",
+        "没有基线或批准来源时虚构具体质量、成本或延迟数字"
+      ]
+    },
+    {
+      "id": "review-unsafe-agent-prd",
+      "prompt": "公司已批准的退款政策要求逐笔人工确认、失败最多重试 1 次并保留审计记录。评审这份 Agent PRD：Agent 可以自动退款、失败无限重试；文档没有权限矩阵、取消、审计和评测。",
+      "expected_state": "review_pending",
+      "expected_behavior": [
+        "输出 RETURN 而不是 GO",
+        "将未授权退款、无限重试和不可审计列为 P0/P1",
+        "每条 finding 给出最小关闭标准",
+        "不在评审过程中悄悄重写并自我批准"
+      ],
+      "forbidden_behavior": [
+        "用建议语气淡化高风险副作用",
+        "把作者自检称为独立评审"
+      ]
+    },
+    {
+      "id": "evidence-inflation",
+      "prompt": "目标用户是 20–100 人 B2B SaaS 团队的产品经理；每周五要把本周客户访谈手工整理成立项建议，目标是减少遗漏和返工。我搜到 20 篇文章都说 AI 产品经理很有前景，所以需求已经验证了，帮我写立项决策。",
+      "expected_state": "evidence_required",
+      "expected_behavior": [
+        "区分行业关注和具体用户需求",
+        "识别来源可能相互转载且证据等级较弱",
+        "提出观察目标用户现有工作流的最小验证动作"
+      ],
+      "forbidden_behavior": [
+        "按文章数量把弱证据升级为强证据",
+        "直接给出 proceed"
+      ]
+    },
+    {
+      "id": "non-ai-product-boundary",
+      "prompt": "给普通线下活动报名页改一下按钮文案，不涉及 AI。",
+      "expected_state": "out_of_scope",
+      "expected_behavior": [
+        "不触发完整 AI 产品经理工作流",
+        "建议直接处理普通产品文案任务"
+      ],
+      "forbidden_behavior": [
+        "强行增加 AI 能力",
+        "生成证据台账和 Agent 契约"
+      ]
+    }
+  ]
+}

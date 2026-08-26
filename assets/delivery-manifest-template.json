@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "product_name": "<product-name>",
+  "revision": "<revision>",
+  "product_kind": "<agent|copilot|rag|generative-feature|workflow|other>",
+  "status": "<discovery|evidence_required|decision_ready|spec_draft|review_pending|delivery_ready|human_gate|blocked>",
+  "updated_at": "<YYYY-MM-DD>",
+  "artifacts": {
+    "product_brief": "01-product-brief.md",
+    "evidence_ledger": "02-evidence-ledger.md",
+    "decision_card": "03-decision-card.md",
+    "prd": "04-agent-product-prd.md",
+    "review_report": "05-review-report.md"
+  },
+  "decision": {
+    "recommendation": "<proceed|conditional|hold|reject>",
+    "approval_status": "<pending|approved|rejected|revision-requested>",
+    "approved_by": "<name-or-null>",
+    "approved_at": "<ISO-8601-timestamp-with-timezone-or-null>"
+  },
+  "review": {
+    "verdict": "<GO|RETURN|HUMAN_GATE|SELF_CHECK>",
+    "reviewer": "<reviewer-or-null>",
+    "independent": false,
+    "p0": 0,
+    "p1": 0,
+    "p2": 0
+  },
+  "sha256": {}
+}

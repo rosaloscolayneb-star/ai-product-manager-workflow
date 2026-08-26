@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Product Manager Workflow"
+  short_description: "把 AI 与 Agent 产品想法推进为可验证的研发交付包"
+  default_prompt: "Use $ai-product-manager-workflow to turn my AI or Agent product idea into an evidence-backed decision, behavior contract, evaluation plan, and reviewed delivery package."
